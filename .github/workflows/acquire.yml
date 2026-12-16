@@ -1,0 +1,33 @@
+name: Acquire translation candidates
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * 1'
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: acquisition
+  cancel-in-progress: false
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        source: [unesco, archive]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python pipeline/harvest.py ${{ matrix.source }}
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: acquisition/${{ matrix.source }}
+          title: 'Review ${{ matrix.source }} translation candidates'
+          commit-message: 'Refresh translation candidates'
+          body: 'Unverified source records. Review relevance, provenance and reuse rights before publication.'
+          add-paths: pipeline/candidates/**,pipeline/state/**
