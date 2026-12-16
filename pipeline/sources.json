@@ -1,0 +1,10 @@
+{
+  "unesco": {
+    "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/tran001/records",
+    "license": "verify before publication"
+  },
+  "archive": {
+    "url": "https://archive.org/advancedsearch.php",
+    "license": "item-specific"
+  }
+}
