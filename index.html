@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="kn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ಅನುವಾದ ಸಂಚಯ — An open registry of translations into and from Kannada">
+  <title>ಅನುವಾದ ಸಂಚಯ | Anuvada Sanchaya</title>
+  <link rel="stylesheet" href="./assets/frontend/styles.css">
+  <script type="module" src="./assets/frontend/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ / Skip to content</a>
+  <header class="site-header">
+    <div class="container brand-row">
+      <a class="brand" href="#home"><img class="brand-logo" src="./assets/branding/sanchaya-logo.png" alt="" width="48" height="48"><span class="brand-text"><span class="brand-title">ಅನುವಾದ ಸಂಚಯ</span><span class="brand-subtitle">Anuvada Sanchaya</span></span></a>
+      <button id="language" type="button" class="language-button" lang="en">English</button>
+    </div>
+    <div class="nav-band"><nav aria-label="Main navigation" class="container navigation" id="navigation">
+      <a href="#home" data-nav="home" aria-current="page" data-i18n="home">ಮುಖಪುಟ</a>
+      <a href="#translations" data-nav="translations" data-i18n="translations">ಅನುವಾದಗಳು</a>
+      <a href="#languages" data-nav="languages" data-i18n="languages">ಭಾಷೆಗಳು</a>
+      <a href="#contribute" data-nav="contribute" data-i18n="contribute">ಕೊಡುಗೆ ನೀಡಿ</a>
+      <a href="#about" data-nav="about" data-i18n="about">ಕುರಿತು</a>
+    </nav></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow" data-i18n="initiative">ಸಂಚಯದ ಮುಕ್ತ ಜ್ಞಾನ ಯೋಜನೆ</p>
+        <h1 data-i18n="headline">ಭಾಷೆಗಳ ನಡುವೆ ಕನ್ನಡ</h1>
+        <p class="intro" data-i18n="intro">ಕನ್ನಡಕ್ಕೆ ಮತ್ತು ಕನ್ನಡದಿಂದ ಅನುವಾದಗೊಂಡ ಕೃತಿಗಳ ಮುಕ್ತ ಮಾಹಿತಿ ಸಂಗ್ರಹ.</p>
+        <form id="search-form" role="search" class="search-form">
+          <label for="search" class="visually-hidden" data-i18n="searchLabel">ಅನುವಾದಗಳನ್ನು ಹುಡುಕಿ</label>
+          <input id="search" type="search" autocomplete="off" placeholder="ಪುಸ್ತಕ, ಲೇಖಕ ಅಥವಾ ಅನುವಾದಕರನ್ನು ಹುಡುಕಿ…">
+          <button type="submit" data-i18n="searchButton">ಹುಡುಕಿ</button>
+        </form>
+      </div>
+    </section>
+    <section class="container discovery" id="discovery" aria-labelledby="results-heading">
+      <div class="directions" aria-label="Translation direction">
+        <button type="button" class="direction" data-direction="in" aria-pressed="false">
+          <span class="direction-icon" aria-hidden="true">→ ಅ</span><span><strong data-i18n="into">ಕನ್ನಡಕ್ಕೆ</strong><span data-i18n="intoDesc">ಇತರ ಭಾಷೆಗಳಿಂದ ಕನ್ನಡಕ್ಕೆ</span></span>
+        </button>
+        <button type="button" class="direction" data-direction="out" aria-pressed="false">
+          <span class="direction-icon" aria-hidden="true">ಅ →</span><span><strong data-i18n="from">ಕನ್ನಡದಿಂದ</strong><span data-i18n="fromDesc">ಕನ್ನಡದಿಂದ ಇತರ ಭಾಷೆಗಳಿಗೆ</span></span>
+        </button>
+      </div>
+      <div class="discovery-heading">
+        <h2 id="results-heading" data-i18n="explore">ಅನುವಾದಗಳನ್ನು ಅನ್ವೇಷಿಸಿ</h2>
+        <div class="filters">
+          <label class="visually-hidden" for="language-filter" data-i18n="languageFilter">ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</label>
+          <select id="language-filter"></select>
+          <button type="button" id="reset" class="secondary" data-i18n="reset">ಮರುಹೊಂದಿಸಿ</button>
+        </div>
+      </div>
+      <div class="preview-notice" id="preview-notice">
+        <div><strong id="dataset-label"></strong><p id="dataset-description"></p></div>
+        <button type="button" class="secondary" id="preview-toggle"></button>
+      </div>
+      <p id="result-count" role="status" aria-live="polite" class="count"></p>
+      <div id="results" class="record-list"></div>
+      <noscript>JavaScript is required for interactive search and filters. / ಸಂವಾದಾತ್ಮಕ ಹುಡುಕಾಟಕ್ಕೆ ಜಾವಾಸ್ಕ್ರಿಪ್ಟ್ ಅಗತ್ಯವಿದೆ.</noscript>
+    </section>
+    <section class="container interior" id="language-page" hidden>
+      <h1 data-i18n="languages">ಭಾಷೆಗಳು</h1><p data-i18n="browseLanguage">ಭಾಷೆಯ ಮೂಲಕ ಅನುವಾದಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.</p>
+      <div id="language-list" class="language-grid"></div>
+    </section>
+    <section class="container interior" id="contribute-page" hidden>
+      <h1 data-i18n="contribute">ಕೊಡುಗೆ ನೀಡಿ</h1>
+      <p data-i18n="contributeIntro">ಹೊಸ ಅನುವಾದದ ಮಾಹಿತಿ ನೀಡಿ ಅಥವಾ ಈಗಿರುವ ಮಾಹಿತಿಯನ್ನು ಸರಿಪಡಿಸಿ.</p>
+      <ol class="steps"><li data-i18n="step1">ಮೂಲ ಕೃತಿ ಮತ್ತು ಅನುವಾದದ ಶೀರ್ಷಿಕೆ, ಲೇಖಕ, ಅನುವಾದಕ ಹಾಗೂ ಭಾಷೆಯ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಿ.</li><li data-i18n="step2">ಗ್ರಂಥಾಲಯದ ದಾಖಲೆ, ಪ್ರಕಾಶಕರ ಮಾಹಿತಿ ಅಥವಾ ಪುಸ್ತಕದ ಮೂಲವನ್ನು ಪರಿಶೀಲಿಸಿ.</li><li data-i18n="step3">GitHub ಮೂಲಕ ತಿದ್ದುಪಡಿ ಅಥವಾ ಹೊಸ ದಾಖಲೆಯನ್ನು ಸಲ್ಲಿಸಿ; ಪರಿಶೀಲನೆಯ ನಂತರ ಪ್ರಕಟಿಸಲಾಗುತ್ತದೆ.</li></ol>
+      <a class="button-link" href="https://github.com/sanchaya/anuvada-sanchaya/pulls" data-i18n="githubContribute">GitHub ಕೊಡುಗೆಗಳು</a>
+    </section>
+    <section class="container interior" id="about-page" hidden>
+      <h1 data-i18n="aboutTitle">ಅನುವಾದ ಸಂಚಯ ಕುರಿತು</h1>
+      <p data-i18n="aboutIntro">ಕನ್ನಡಕ್ಕೆ ಮತ್ತು ಕನ್ನಡದಿಂದ ಅನುವಾದಗೊಂಡ ಕೃತಿಗಳ ಮುಕ್ತ ಮಾಹಿತಿಕೋಶವನ್ನು ಸಮುದಾಯದೊಂದಿಗೆ ನಿರ್ಮಿಸುವ ಸಂಚಯದ ಯೋಜನೆ.</p>
+      <p data-i18n="aboutVerification">ಪ್ರತಿ ದಾಖಲೆಗೆ ಮೂಲದ ಉಲ್ಲೇಖ ಮತ್ತು ಪರಿಶೀಲನೆಯ ಸ್ಥಿತಿ ಅಗತ್ಯ. ಪರಿಶೀಲಿಸದ ಮಾಹಿತಿಯನ್ನು ದೃಢೀಕೃತ ದಾಖಲೆಯಾಗಿ ಪ್ರಕಟಿಸಲಾಗುವುದಿಲ್ಲ.</p>
+      <a href="https://github.com/sanchaya/anuvada-sanchaya">GitHub</a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner">
+    <div><a class="footer-brand" href="https://sanchaya.net">ಸಂಚಯ · Sanchaya</a><p data-i18n="footerText">ಕನ್ನಡದ ಜ್ಞಾನ ಪರಂಪರೆ ಎಲ್ಲರಿಗೂ ಮುಕ್ತವಾಗಲಿ.</p></div>
+    <div class="footer-links"><a href="https://sanchaya.net">Sanchaya.net</a><a href="https://github.com/sanchaya/anuvada-sanchaya">GitHub</a></div>
+  </div></footer>
+  <dialog id="record-dialog" aria-labelledby="detail-title"><div class="dialog-top"><p class="eyebrow" data-i18n="detailLabel">ಅನುವಾದದ ಮಾಹಿತಿ</p><button id="close-dialog" type="button" class="secondary" data-i18n="close">ಮುಚ್ಚಿ</button></div><div id="record-detail"></div></dialog>
+</body>
+</html>
