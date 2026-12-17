@@ -47,6 +47,14 @@ jobs:
           mkdir -p dist/assets/frontend
           cp index.html dist/index.html
           cp -R assets/frontend/. dist/assets/frontend/
+          if [[ -e assets/branding || -L assets/branding ]]; then
+            if [[ ! -d assets/branding || -L assets/branding ]] || [[ -n "$(find assets/branding -type l -print -quit)" ]]; then
+              echo "Refusing to package non-directory branding or symbolic links" >&2
+              exit 1
+            fi
+            mkdir -p dist/assets/branding
+            cp -R assets/branding/. dist/assets/branding/
+          fi
           touch dist/.nojekyll
       - name: Upload public site
         if: steps.frontend.outputs.ready == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
