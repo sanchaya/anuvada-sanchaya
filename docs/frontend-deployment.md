@@ -26,8 +26,8 @@ domain/DNS until the default GitHub Pages URL has been verified.
 
 - A checkout without `index.html` logs a skip; it does not manufacture or deploy a preview.
 - When the frontend is present, Node 22 runs `node --test tests/frontend.test.mjs`.
-- The artifact contains only root `index.html`, `assets/frontend/` and
-  `.nojekyll`. Keep public frontend dependencies under that assets directory.
+- The artifact contains only root `index.html`, `assets/frontend/`, optional public
+  `assets/branding/`, and `.nojekyll`. Keep assets under these directories.
   Symbolic links are rejected.
 - Pull requests are verified but cannot deploy; only pushes to `main` or
   a manually dispatched run on `main` can deploy.
