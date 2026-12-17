@@ -59,6 +59,18 @@
       </div>
       <p id="result-count" role="status" aria-live="polite" class="count"></p>
       <div id="results" class="record-list"></div>
+      <section class="external-search" id="external-search" aria-labelledby="external-heading">
+        <h2 id="external-heading" data-external-i18n="heading">ಬಾಹ್ಯ ಮೂಲಗಳಲ್ಲಿ ಹುಡುಕಿ</h2>
+        <p data-external-i18n="explanation"></p>
+        <form id="external-form" class="external-form">
+          <div><label for="external-query" data-external-i18n="query">ಶೀರ್ಷಿಕೆ, ಲೇಖಕ ಅಥವಾ ISBN</label><input id="external-query" type="search" maxlength="150" required></div>
+          <div><label for="external-provider" data-external-i18n="source">ಮೂಲ</label><select id="external-provider"></select></div>
+          <button type="submit" data-external-i18n="search">ಮೂಲಗಳಲ್ಲಿ ಹುಡುಕಿ</button>
+        </form>
+        <p class="count" data-external-i18n="privacy"></p>
+        <p id="external-status" role="status" aria-live="polite"></p>
+        <div id="external-results"></div>
+      </section>
       <noscript>JavaScript is required for interactive search and filters. / ಸಂವಾದಾತ್ಮಕ ಹುಡುಕಾಟಕ್ಕೆ ಜಾವಾಸ್ಕ್ರಿಪ್ಟ್ ಅಗತ್ಯವಿದೆ.</noscript>
     </section>
     <section class="container interior" id="language-page" hidden>

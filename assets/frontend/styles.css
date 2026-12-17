@@ -81,3 +81,15 @@ dialog::backdrop{background:#20191380}
 .record{grid-template-columns:38px 1fr;gap:12px}.book-icon{width:36px;height:50px}.record button{grid-column:2;justify-self:start;padding:5px 12px}
 .footer-inner{align-items:flex-start;flex-direction:column;gap:12px}
 }
+
+.external-search { margin: 2rem 0; padding-top: 1.5rem; border-top: 1px solid #dedede; }
+.external-form { display: flex; align-items: end; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+.external-form > div { display: grid; gap: .3rem; min-width: 0; }
+.external-form > div:first-child { flex: 1 1 16rem; }
+.external-form input, .external-form select { width: 100%; min-height: 44px; padding: .55rem; }
+.external-form button { min-height: 44px; }
+.external-group { margin: 1.25rem 0; padding: 1rem; border: 1px solid #dedede; border-radius: .5rem; overflow-wrap: anywhere; }
+.external-match { padding: .75rem 0; border-bottom: 1px solid #dedede; }
+.external-match h4, .external-match p { margin: .2rem 0; }
+.external-tag { color: #795300; font-weight: 600; }
+@media(max-width: 540px) { .external-form > div, .external-form button { flex: 1 1 100%; } }
