@@ -1,0 +1,74 @@
+name: Frontend verification and Pages
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify and package frontend
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.frontend.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check frontend availability
+        id: frontend
+        shell: bash
+        run: |
+          if [[ -f index.html ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Frontend not merged yet; skipping frontend-only checks."
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.frontend.outputs.ready == 'true'
+        with:
+          node-version: '22'
+      - name: Run frontend tests
+        if: steps.frontend.outputs.ready == 'true'
+        run: node --test tests/frontend.test.mjs
+      - name: Build public-only artifact
+        if: steps.frontend.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d assets/frontend
+          if [[ -L index.html ]] || [[ -n "$(find assets/frontend -type l -print -quit)" ]]; then
+            echo "Refusing to package symbolic links" >&2
+            exit 1
+          fi
+          mkdir -p dist/assets/frontend
+          cp index.html dist/index.html
+          cp -R assets/frontend/. dist/assets/frontend/
+          touch dist/.nojekyll
+      - name: Upload public site
+        if: steps.frontend.outputs.ready == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: verify
+    if: needs.verify.outputs.ready == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
