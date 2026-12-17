@@ -1,4 +1,5 @@
 import {verifiedRecords,demoRecords,languageNames,availableLanguages,filterRecords} from "./catalog.mjs";
+import {initExternalSearch} from "./external-ui.mjs";
 const translations={
  kn:{
  home:"ಮುಖಪುಟ",translations:"ಅನುವಾದಗಳು",languages:"ಭಾಷೆಗಳು",contribute:"ಕೊಡುಗೆ ನೀಡಿ",about:"ಕುರಿತು",initiative:"ಸಂಚಯದ ಮುಕ್ತ ಜ್ಞಾನ ಯೋಜನೆ",headline:"ಭಾಷೆಗಳ ನಡುವೆ ಕನ್ನಡ",
@@ -18,6 +19,7 @@ const translations={
 };
 const $=id=>document.getElementById(id);
 const state={locale:"kn",preview:new URLSearchParams(location.search).get("preview")==="1",query:"",direction:"all",language:"all"};
+const external=initExternalSearch($("external-search"));
 const pages=["home","translations","languages","contribute","about"];
 const text=key=>translations[state.locale][key];
 const localized=(record,key)=>record[key+(state.locale==="kn"?"Kn":"En")];
@@ -73,6 +75,7 @@ function showDetails(record){
 }
 function render(){
  document.documentElement.lang=state.locale;
+ external.setLocale(state.locale);
  document.querySelectorAll("[data-i18n]").forEach(node=>node.textContent=text(node.dataset.i18n));
  $("language").textContent=state.locale==="kn"?"English":"ಕನ್ನಡ";$("language").lang=state.locale==="kn"?"en":"kn";
  $("search").placeholder=text("searchPlaceholder");$("search").value=state.query;
